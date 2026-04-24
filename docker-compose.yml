@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rootsads_recruit
+      POSTGRES_USER: rootsads
+      POSTGRES_PASSWORD: rootsads_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  app:
+    build: .
+    depends_on:
+      - db
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://rootsads:rootsads_password@db:5432/rootsads_recruit
+      SESSION_SECRET: change-this-now
+      APP_NAME: RootsAds Recruit
+      APP_BRAND: Developed by RootsTech
+      PUBLIC_BASE_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads:/app/uploads
+volumes:
+  pgdata:
+  uploads:
